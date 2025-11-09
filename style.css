@@ -1,0 +1,302 @@
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --accent: #10b981;
+  --danger: #ef4444;
+  --bg: linear-gradient(135deg, #dbeafe, #f9fafb);
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --border: rgba(255, 255, 255, 0.18);
+  --text: #111827;
+  --light: #6b7280;
+  --transition: all 0.3s ease;
+  --neon-glow: 0 0 10px rgba(99, 102, 241, 0.6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Container with Floating Effect */
+.container {
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem;
+  width: 500px;
+  max-width: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  position: relative;
+  animation: floatIn 0.6s ease forwards;
+}
+
+h1 {
+  text-align: center;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+  text-shadow: var(--neon-glow);
+}
+
+/* Add Task */
+.add-task {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+#new-task {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--transition);
+  background: white;
+  cursor: pointer;
+}
+
+#new-task:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.3);
+}
+
+#add-btn {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 0 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  transition: var(--transition);
+  box-shadow: var(--neon-glow);
+  position: relative;
+  overflow: hidden;
+}
+
+#add-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: skewX(-25deg);
+  transition: 0.4s;
+}
+
+#add-btn:hover::after {
+  left: 125%;
+}
+
+#add-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.8);
+}
+
+#add-btn:active {
+  transform: scale(0.95);
+}
+
+/* Date & Time Inputs */
+.datetime-inputs {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.date-input,
+.time-input {
+  flex: 1;
+  padding: 0.7rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  outline: none;
+  transition: var(--transition);
+  background: white;
+}
+
+.date-input:focus,
+.time-input:focus {
+  border-color: var(--primary);
+  box-shadow: var(--neon-glow);
+}
+
+/* Stats */
+.task-state {
+  display: flex;
+  justify-content: space-between;
+  color: var(--light);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+/* Filters with Active */
+.task-filters {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.filter-btn {
+  flex: 1;
+  margin: 0 3px;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 25px;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.filter-btn:hover {
+  background: var(--primary);
+  color: white;
+  box-shadow: var(--neon-glow);
+}
+
+.filter-btn.active {
+  background: var(--primary);
+  color: white;
+  box-shadow: var(--neon-glow);
+}
+
+/* Task Items */
+.task-list {
+  min-height: 160px;
+  transition: var(--transition);
+}
+
+.task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  min-height: 80px;
+  border-radius: 12px;
+  padding: 1.8rem 1rem;
+  margin-bottom: 0.7rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  transition: var(--transition);
+  position: relative;
+  cursor: pointer;
+}
+
+.task-datetime i {
+  color: #888;
+  font-size: 0.8rem;
+}
+
+.task:hover {
+  transform: scale(1.02);
+  box-shadow: var(--neon-glow);
+}
+
+/* Check Animation */
+.task input[type="checkbox"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+  margin-left: auto;
+  margin-right: 1rem;
+  transform: scale(1.3);
+  transition: transform 0.2s;
+}
+
+.task input[type="checkbox"]:hover {
+  transform: scale(1.5);
+}
+
+/* Completed Task */
+.task.completed {
+  background: #ecfdf5;
+  color: var(--light);
+  text-decoration: line-through;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+/* Delete Button */
+.task .delete-btn {
+  background: none;
+  border: none;
+  color: var(--light);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.task .delete-btn:hover {
+  transform: scale(1.2);
+  color: var(--danger);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  color: var(--light);
+  padding: 2rem 0;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.empty-state i {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+  animation: pulse 2s infinite;
+}
+
+/* Animations */
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .container {
+    padding: 1.2rem;
+  }
+}
